@@ -1,0 +1,7 @@
+{
+  "run_date": "2026-11-10",
+  "schema": "ptp-historical-storm-publication-v1",
+  "state": "verified_historical_diagnostic",
+  "status": "fixed_historical_study",
+  "study_sha256": "b15d95a51c61bbf401c1bca420f29b80302fbca2a9836cba6f6566ecb28492ed"
+}
