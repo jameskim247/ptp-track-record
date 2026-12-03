@@ -1,0 +1,31 @@
+{
+  "development_through": "2026-11-30",
+  "evidence_basis": {
+    "development": "Retrospective development reconstruction; historical publication vintages and tradability are not fully certified.",
+    "prospective": "Paper continuation; no executed-trade or independent-validation claim."
+  },
+  "files_sha256": {
+    "daily.csv": "e93039b63216e74e023f712d10cc78658703cd2bfe29ed288d5107530dd1c577",
+    "monthly.csv": "eeda14c93d8211e11af247017a3c42e13c690167091d7cdebe1b686d00c95549",
+    "summary.csv": "f2505e7e1ce6b45938740f787b461726fbd832e7035bff6612e5677d0debe41f",
+    "weekly.csv": "917b1398ec201fd96c50d34b92cd5b8bb4fde4e51ebf18d475a6ba5ed62822d2"
+  },
+  "kill_rule_breach": null,
+  "pair_cap": 100,
+  "prospective_from": "",
+  "protocol_sha256": "99f0a528f1fa610439b6cb8eed44074ca10b1279b6fd9395234af3cc2674b252",
+  "public_cost_per_placed_mwh": 0,
+  "record_end": "2026-11-30",
+  "record_start": "2024-01-01",
+  "rule": {
+    "first_prospective_cutoff": "",
+    "frozen_at": "2026-11-10T17:55:00.286390+00:00",
+    "protocol_sha256": "99f0a528f1fa610439b6cb8eed44074ca10b1279b6fd9395234af3cc2674b252"
+  },
+  "schema": "ptp-series-anchor-s1-v1",
+  "series": "pairs-100",
+  "source_files_sha256": {
+    "daily.csv": "72f92237243e95d0102c63066f50c5a1b6ca1236d84c8b02c3eeda2dbcb9b71a"
+  },
+  "source_package_sha256": "3852122d860700bcef07e3f405c1c3850baf502907c1cf403e2f39271d5cb511"
+}
