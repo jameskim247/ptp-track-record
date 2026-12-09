@@ -28,6 +28,17 @@ January 1, 2024–November 30, 2026 · 1,065 calendar days
 
 The 50-path portfolio retains approximately 81% of the broader portfolio's modeled P&L.
 
+### Annualized daily P&L Sharpe
+
+Common comparison window: **January 1, 2024–November 30, 2026** · 1,065 published daily observations.
+
+| Portfolio | Published-series Sharpe | Excluding dates with pending prices |
+| --- | ---: | ---: |
+| **50-path limit** | **4.777** | 4.746 |
+| 100-path limit | 5.230 | 5.198 |
+
+Calculated as mean daily published modeled P&L divided by its sample standard deviation, multiplied by √365, with a zero benchmark. The published series includes the priced portion of 13 dates with pending prices for 50 paths and 26 for 100 paths; excluding those dates leaves 1,052 and 1,039 observations, respectively. These are dollar-P&L statistics before costs. [50-path source](https://github.com/jameskim247/ptp-track-record/blob/bdca977fca4ada5261d89313d1d538c2c2909998/data/pairs-50/daily.csv) · [100-path source](https://github.com/jameskim247/ptp-track-record/blob/bdca977fca4ada5261d89313d1d538c2c2909998/data/pairs-100/daily.csv)
+
 **Basis.** Hypothetical paper results, not executed trades. Retrospective development research uses modeled price-taking awards at twice the source-order quantities. P&L is before costs and market impact; unresolved awards can change the results. Drawdown is based on daily modeled P&L. [Evidence and assumptions](data/docs/evidence.md)
 
 ## Data and verification
