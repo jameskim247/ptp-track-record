@@ -67,7 +67,7 @@
   },
   "record_end": "2026-11-30",
   "record_start": "2024-01-01",
-  "records_sha256": "ad00ac3b1f43627b31c2734192ccd005d6b58ef5dd77957ae6f9af2efffcc882",
+  "records_sha256": "198a00ff450d272a65e8ec868259958323d5bc565d01350629f166a8dd21aca6",
   "registry_sha256": "01117f407098fb2ca2f0310eb97c5e523d6dbca49ba8216567cf13484ff26e23",
   "schema": "ptp-neutral-registry-anchor-v2",
   "series_ids": [

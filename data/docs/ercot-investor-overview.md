@@ -20,12 +20,12 @@ The proposed starting point is a portfolio limited to **50 directed source-to-si
 
 This separate update uses the common comparison window **January 1, 2024–November 30, 2026**, with **1,065 published daily observations**. The original P&L exhibits in this overview retain their November 14 cutoff. [9]
 
-| Daily directed-path limit | Published-series Sharpe | Excluding dates with pending prices |
-| ---: | ---: | ---: |
-| **50** | **4.777** | 4.746 |
-| 100 | 5.230 | 5.198 |
+| Daily directed-path limit | Published-series Sharpe |
+| ---: | ---: |
+| **50** | **4.777** |
+| 100 | 5.230 |
 
-Calculated as **mean daily published modeled P&L ÷ sample standard deviation × √365**, with a zero benchmark. The published series includes the priced portion of **13 dates** with pending prices at the 50-path limit and **26 dates** at the 100-path limit. Excluding those dates leaves **1,052** and **1,039** observations, respectively. These are dollar-P&L statistics before costs. [9]
+Calculated as **mean daily published modeled P&L ÷ sample standard deviation × √365**, with a zero benchmark. The published series includes the priced portion of **13 dates** with pending prices at the 50-path limit and **26 dates** at the 100-path limit. These are dollar-P&L statistics before costs. [9]
 
 ## Why evaluate this opportunity
 
