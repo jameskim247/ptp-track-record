@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Internal metadata: never stage or publish these files; keep them in private source storage.
+/data/pairs-100/publication.json
+/data/pairs-100/source_anchor.json
+/data/pairs-50/publication.json
+/data/pairs-50/source_anchor.json
