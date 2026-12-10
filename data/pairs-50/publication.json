@@ -1,9 +1,9 @@
 {
-  "checked_through": "2026-12-08",
+  "checked_through": "2026-12-09",
   "missing_result_days": 0,
-  "record_end": "2026-12-08",
+  "record_end": "2026-12-09",
   "record_start": "2024-01-01",
-  "source_package_sha256": "b9de6b80f1df6eba07086399913dc7ad83ab7f5482acc0e5135c5f6b0e504d22",
+  "source_package_sha256": "3e84e5563795511c5b3bc77c808820050aba325b67a052236419007361aaa1dd",
   "state": "verified_source",
   "status": "current"
 }

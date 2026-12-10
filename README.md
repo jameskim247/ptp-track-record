@@ -10,12 +10,12 @@ The results below reflect the latest published ledger; investor documents may co
 
 ## Latest published paper results
 
-January 1, 2024–December 8, 2026 · 1,073 calendar days
+January 1, 2024–December 9, 2026 · 1,074 calendar days
 
 | Portfolio | Modeled P&L | Maximum modeled drawdown |
 | --- | ---: | ---: |
-| **50-path limit** | **$5,457,564** | **$177,139** |
-| 100-path limit | $6,723,001 | $221,863 |
+| **50-path limit** | **$5,461,050** | **$177,139** |
+| 100-path limit | $6,728,836 | $221,863 |
 
 ### Annual results at the November 30, 2026 snapshot
 
