@@ -1,19 +1,19 @@
 {
-  "canonical_record_end": "2026-11-30",
-  "canonical_record_set_sha256": "5e17aa2acb2865ad9058776548668357c6923eb0b6128ff3a0be3148cd66bde0",
+  "canonical_record_end": "2026-12-08",
+  "canonical_record_set_sha256": "3addeecdb886d0a446a9205b3a434192c67202a90db20227be53de8160f7d672",
   "canonical_record_start": "2026-01-01",
   "generation": "programme-03",
   "paper_parent": {
-    "record_end": "2026-11-30",
+    "record_end": "2026-12-08",
     "schema": "ptp-paper-parent-v1",
     "source_files_sha256": {
-      "daily.csv": "45c466285d6bb893e8fb66b0b8a97fd62856e978855b2b020a28f6ca624620a9",
-      "monthly.csv": "dfd12459a212bf7f377d0fdc30fa1507d67bfa78b7667200bacb55e6989b271b",
-      "source_anchor.json": "643e80afef4abe85a9e1990095a6b2a34c326341247e243d85b35e66f323c487",
-      "summary.csv": "3e42d3cb516a83021a4c4deabfa4560a49f93e83bf90ed068facfd133a5ec37f",
-      "weekly.csv": "3e6f75abd22a73b96cbb68dfa2869e77084d71e4473313c3b0c4d30005153bec"
+      "daily.csv": "cc96823ca6399541b45cba2283a0191bedda869a15c8bad8bad38e2d5d4ef428",
+      "monthly.csv": "bf966ba4b1be98630b58a13cbececf2bec67cda4001dd1a3815da30b90365544",
+      "source_anchor.json": "630dcf33e9f9cc20a55fe8f43190644235cc344c0cf39abec8a1536455ae9794",
+      "summary.csv": "e8a95f2a6ad9910b21bd46cdc66f3bed894aa866f36922fa095ec13112dcf6c8",
+      "weekly.csv": "e8d12e989fef7fb8298e96355467d548ca4211c48e925df35a2b235d11762033"
     },
-    "source_package_sha256": "3852122d860700bcef07e3f405c1c3850baf502907c1cf403e2f39271d5cb511"
+    "source_package_sha256": "53b79c38d621d105d85ee8188664720114693697a84143990f65caed785b41ef"
   },
   "paper_projection": {
     "archive": {
@@ -65,9 +65,9 @@
     "record_start": "2024-01-01",
     "schema": "ptp-paper-projection-s1-v1"
   },
-  "record_end": "2026-11-30",
+  "record_end": "2026-12-08",
   "record_start": "2024-01-01",
-  "records_sha256": "bfaf5c67cf09880b20bdc15bc0813b346c13d6cd23fcd19f84ad961109494dc8",
+  "records_sha256": "fe74ec8ce9e27d6779a5eb5e73e0a84a7ebf2f979b8f88cec6934ec3d7cbf546",
   "registry_sha256": "01117f407098fb2ca2f0310eb97c5e523d6dbca49ba8216567cf13484ff26e23",
   "schema": "ptp-neutral-registry-anchor-v2",
   "series_ids": [

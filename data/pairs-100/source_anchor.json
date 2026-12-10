@@ -1,21 +1,21 @@
 {
-  "development_through": "2026-11-30",
+  "development_through": "2026-12-08",
   "evidence_basis": {
     "development": "Retrospective development reconstruction; historical publication vintages and tradability are not fully certified.",
     "prospective": "Paper continuation; no executed-trade or independent-validation claim."
   },
   "files_sha256": {
-    "daily.csv": "e93039b63216e74e023f712d10cc78658703cd2bfe29ed288d5107530dd1c577",
-    "monthly.csv": "eeda14c93d8211e11af247017a3c42e13c690167091d7cdebe1b686d00c95549",
-    "summary.csv": "f2505e7e1ce6b45938740f787b461726fbd832e7035bff6612e5677d0debe41f",
-    "weekly.csv": "917b1398ec201fd96c50d34b92cd5b8bb4fde4e51ebf18d475a6ba5ed62822d2"
+    "daily.csv": "ee9389eb91d3f426330b186ef6d04d83fb1241d77ea11269f8e21d2c9850c988",
+    "monthly.csv": "4104cefb4a32547cc314ddaa5bd5e44918bad013d17579335bc72ef56b87b821",
+    "summary.csv": "f143efa278228219000db98aa3d1f4d4a8c450063392f222f53e3aeddc75eb1d",
+    "weekly.csv": "fe85b52bbbd48d26b8ca44193de9818238a6afe5a6ea5d9b45625cd9049d745f"
   },
   "kill_rule_breach": null,
   "pair_cap": 100,
   "prospective_from": "",
   "protocol_sha256": "99f0a528f1fa610439b6cb8eed44074ca10b1279b6fd9395234af3cc2674b252",
   "public_cost_per_placed_mwh": 0,
-  "record_end": "2026-11-30",
+  "record_end": "2026-12-08",
   "record_start": "2024-01-01",
   "rule": {
     "first_prospective_cutoff": "",
@@ -25,7 +25,7 @@
   "schema": "ptp-series-anchor-s1-v1",
   "series": "pairs-100",
   "source_files_sha256": {
-    "daily.csv": "72f92237243e95d0102c63066f50c5a1b6ca1236d84c8b02c3eeda2dbcb9b71a"
+    "daily.csv": "57c9ad50cea0a0c05caf7dee561ee5f82fd09333c845f84cfc1392c841b7f583"
   },
-  "source_package_sha256": "3852122d860700bcef07e3f405c1c3850baf502907c1cf403e2f39271d5cb511"
+  "source_package_sha256": "53b79c38d621d105d85ee8188664720114693697a84143990f65caed785b41ef"
 }

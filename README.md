@@ -10,14 +10,14 @@ The results below reflect the latest published ledger; investor documents may co
 
 ## Latest published paper results
 
-January 1, 2024–November 30, 2026 · 1,065 calendar days
+January 1, 2024–December 8, 2026 · 1,073 calendar days
 
 | Portfolio | Modeled P&L | Maximum modeled drawdown |
 | --- | ---: | ---: |
-| **50-path limit** | **$5,453,646** | **$177,139** |
-| 100-path limit | $6,711,536 | $221,863 |
+| **50-path limit** | **$5,457,564** | **$177,139** |
+| 100-path limit | $6,723,001 | $221,863 |
 
-### Annual results
+### Annual results at the November 30, 2026 snapshot
 
 | Period | 50-path limit | 100-path limit |
 | --- | ---: | ---: |
@@ -26,9 +26,9 @@ January 1, 2024–November 30, 2026 · 1,065 calendar days
 | 2026 through November 30 | $1,731,290 | $2,147,638 |
 | **Total** | **$5,453,646** | **$6,711,536** |
 
-The 50-path portfolio retains approximately 81% of the broader portfolio's modeled P&L.
+The 50-path portfolio retains approximately **81%** of the broader portfolio's modeled P&L in the latest ledger.
 
-### Annualized daily P&L Sharpe
+### Annualized daily P&L Sharpe at the November 30, 2026 snapshot
 
 Common comparison window: **January 1, 2024–November 30, 2026** · 1,065 published daily observations.
 
@@ -44,6 +44,8 @@ Calculated as mean daily published modeled P&L divided by its sample standard de
 ## Data and verification
 
 [50-path ledger](data/pairs-50/) · [100-path ledger](data/pairs-100/) · [Risk and stress tests](data/risk/stress.md) · [Submission credit](data/docs/submission-credit.md)
+
+[Execution assumptions](data/docs/ercot-investor-overview.md#execution-costs-and-credit)
 
 Run `python3 scripts/verify.py` to check published-file bindings, calendar coverage, calculations and evidence.
 
