@@ -2,7 +2,7 @@
 
 ## A capital and execution partnership for systematic congestion trading
 
-**Investor and trading partner overview · Evidence snapshot: November 15, 2026**
+**Investor and trading partner overview · Evidence snapshot: November 15, 2026 · Sharpe update: December 9, 2026**
 
 CurrentIQ is seeking a capital and execution partner to evaluate and develop a systematic ERCOT point-to-point portfolio. CurrentIQ brings proprietary market research, portfolio construction and a public historical record. A partner brings qualified market access, submission capacity, credit and an agreed risk mandate.
 
@@ -15,6 +15,17 @@ The proposed starting point is a portfolio limited to **50 directed source-to-si
 ![Cumulative modeled historical P&L before costs, with a drawdown panel](assets/ercot-historical-performance.png)
 
 *The chart includes the reported priced portion of every day, including dates that still contain unpriced awards. It is not a fully valued investment-return series or a lower bound on final P&L. Source: daily ledger; derived [chart data](assets/ercot-historical-performance-data.csv). [1]*
+
+## Annualized daily P&L Sharpe
+
+This separate update uses the common comparison window **January 1, 2024–November 30, 2026**, with **1,065 published daily observations**. The original P&L exhibits in this overview retain their November 14 cutoff. [9]
+
+| Daily directed-path limit | Published-series Sharpe |
+| ---: | ---: |
+| **50** | **4.777** |
+| 100 | 5.230 |
+
+Calculated as **mean daily published modeled P&L ÷ sample standard deviation × √365**, with a zero benchmark. The published series includes the priced portion of **13 dates** with pending prices at the 50-path limit and **26 dates** at the 100-path limit. These are dollar-P&L statistics before costs. [9]
 
 ## Why evaluate this opportunity
 
@@ -140,7 +151,7 @@ Begin by evaluating the proposed portfolio against your available submission cap
 
 ## Sources and reproducibility
 
-Figures are from the November 15, 2026 snapshot through November 14. Linked repository pages show the current record and may have changed since then. Values are rounded to the nearest dollar unless stated otherwise. The chart data reproduces the reported daily cash P&L and drawdown without assigning a value to unresolved awards.
+Except for the separately dated Sharpe update, figures are from the November 15, 2026 snapshot through November 14. Linked repository pages show the current record and may have changed since then. Values are rounded to the nearest dollar unless stated otherwise. The chart data reproduces the reported daily cash P&L and drawdown without assigning a value to unresolved awards.
 
 1. [Daily ledger](https://github.com/jameskim247/ptp-track-record/blob/main/data/pairs-50/daily.csv) · [Summary](https://github.com/jameskim247/ptp-track-record/blob/main/data/pairs-50/summary.csv) · [Monthly results](https://github.com/jameskim247/ptp-track-record/blob/main/data/pairs-50/monthly.csv) · [Publication coverage](https://github.com/jameskim247/ptp-track-record/blob/main/data/pairs-50/publication.json).
 2. [Repository overview](https://github.com/jameskim247/ptp-track-record/blob/main/README.md) · [Source anchor, date classification and zero-cost assumption](https://github.com/jameskim247/ptp-track-record/blob/main/data/pairs-50/source_anchor.json).
@@ -150,5 +161,6 @@ Figures are from the November 15, 2026 snapshot through November 14. Linked repo
 6. ERCOT: [Qualified Scheduling Entities](https://www.ercot.com/services/rq/qse) · [Day-Ahead Market Energy Settlement training, November 2026](https://www.ercot.com/files/docs/2024/05/14/2026_11-Day-Ahead-Market-Energy-Settlement.pdf) · [Current Nodal Protocols](https://www.ercot.com/mktrules/nprotocols/current).
 7. [Summary at the broader 100-directed-path limit](https://github.com/jameskim247/ptp-track-record/blob/main/data/pairs-100/summary.csv).
 8. [Public verifier](https://github.com/jameskim247/ptp-track-record/blob/main/scripts/verify.py) · [Record and archive bindings](https://github.com/jameskim247/ptp-track-record/blob/main/proof/private_anchor.json).
+9. Sharpe update, December 9, 2026: [50-path daily ledger](https://github.com/jameskim247/ptp-track-record/blob/bdca977fca4ada5261d89313d1d538c2c2909998/data/pairs-50/daily.csv) · [100-path daily ledger](https://github.com/jameskim247/ptp-track-record/blob/bdca977fca4ada5261d89313d1d538c2c2909998/data/pairs-100/daily.csv), January 1, 2024–November 30, 2026.
 
 *Research and partnership discussion material. Hypothetical results do not establish future performance. No investment terms or capital-return forecast are presented.*
