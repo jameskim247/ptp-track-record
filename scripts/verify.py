@@ -2,12 +2,12 @@
 import csv,hashlib,io,json,math,statistics
 from datetime import date,datetime,timedelta
 from pathlib import Path
-AUXILIARY_FILES = {'.gitignore': '862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793', 'data/docs/currentiq-ercot-investor-brief.pdf': '99dc74115cf6f75151c3b7a09aea7d6922298dd50a103eedb8d7fe697360f4c4', 'data/docs/ercot-investor-overview.md': 'c6b19789204f451d57a17f1b34ef7fcbf79901070801d72a52c8f4b56b58c695', 'data/docs/assets/ercot-historical-performance.png': '5b5cc970b6e869a4e5cc4a02d6e82bbbb1836c2ec5f632ea6d9788976d0ee3e3', 'data/docs/assets/ercot-historical-performance-data.csv': '78a8c220d1e4877e8c77b290e7a6ff1ac294efbac0810f39f7dbe4ea9ab6d4fa'}
+AUXILIARY_FILES = {'.gitignore': '9b804b44056e0871020a1cf533047bfb7a26861564321d9136ea5d8ca8421acf', 'data/docs/currentiq-ercot-investor-brief.pdf': '99dc74115cf6f75151c3b7a09aea7d6922298dd50a103eedb8d7fe697360f4c4', 'data/docs/ercot-investor-overview.md': 'c6b19789204f451d57a17f1b34ef7fcbf79901070801d72a52c8f4b56b58c695', 'data/docs/assets/ercot-historical-performance.png': '5b5cc970b6e869a4e5cc4a02d6e82bbbb1836c2ec5f632ea6d9788976d0ee3e3', 'data/docs/assets/ercot-historical-performance-data.csv': '78a8c220d1e4877e8c77b290e7a6ff1ac294efbac0810f39f7dbe4ea9ab6d4fa'}
 SEVU_ARCHIVE = {'archive/sevu-2026-10/pairs-50.csv': 'a7ad93487da9821fa04067b763393f9c3c63b765e58550cedf55183f813d3d27', 'archive/sevu-2026-10/pairs-100.csv': '5fdb96f5ec95eb9b0fac17032c0a3f92d416188ad3c8b88117b4833961d3f48d'}
 START = '2024-01-01'
 PUBLIC_SERIES = ('pairs-100', 'pairs-50')
 PUBLIC_DAILY = ('date', 'signal_date', 'status', 'pnl', 'cumulative_pnl', 'pnl_drawdown', 'placed_mw', 'awarded_mw', 'fill_rate', 'pending_awarded_mw', 'pairs', 'pair_hours', 'submission_credit', 'eligibility_snapshot_id', 'decision_proof_id', 'settlement_proof_id', 'source_proof_id', 'proof_id')
-NAMES = ('daily.csv', 'weekly.csv', 'monthly.csv', 'summary.csv', 'source_anchor.json', 'publication.json')
+NAMES = ('daily.csv', 'weekly.csv', 'monthly.csv', 'summary.csv', 'metadata.sha256')
 RISK = 'data/risk'
 PUBLIC_DOCS = ('data/docs/submission-credit.md', 'data/risk/stress.md', 'data/docs/evidence.md')
 STORM_RISK_NAMES = ('stress.csv', 'stress_daily.csv', 'source_anchor.json', 'publication.json')
@@ -265,21 +265,33 @@ def evidence_tables(daily):
     return result
 
 
-def check_folder(root,folder,end):
-    name=folder.split('/')[1];cap=int(name.split('-')[1]);anchor=json.loads((root/folder/'source_anchor.json').read_bytes());receipt=json.loads((root/folder/'publication.json').read_bytes())
-    if set(anchor)!=set(ANCHOR_FIELDS) or anchor['schema']!='ptp-series-anchor-s1-v1' or anchor['series']!=name or anchor['pair_cap']!=cap:raise ValueError('Series schema mismatch')
-    if anchor['record_start']!=START or anchor['record_end']!=end or anchor['development_through']!=end or anchor['prospective_from']!='':raise ValueError('Series evidence calendar mismatch')
-    if anchor['protocol_sha256']!=RULE_PROTOCOL or anchor['rule']!=RULE or anchor['evidence_basis']!=EVIDENCE or anchor['public_cost_per_placed_mwh']!=0:raise ValueError('Series rule binding mismatch')
-    package=anchor['source_package_sha256']
-    if len(package)!=64 or any(c not in '0123456789abcdef' for c in package) or receipt['source_package_sha256']!=package:raise ValueError('Series source package mismatch')
-    if set(anchor['source_files_sha256'])!={'daily.csv'} or len(anchor['source_files_sha256']['daily.csv'])!=64:raise ValueError('Source daily binding missing')
-    hashes={n:digest((root/folder/n).read_bytes()) for n in NAMES if n.endswith('.csv')}
-    if hashes!=anchor['files_sha256']:raise ValueError('Series file hash mismatch')
-    data={n:read_rows((root/folder/n).read_bytes()) for n in hashes};check_public_daily(data['daily.csv'],end,cap);expected=evidence_tables(data['daily.csv'])
-    if any(data[n]!=expected[n] for n in ['weekly.csv','monthly.csv','summary.csv']):raise ValueError('Series aggregate arithmetic mismatch')
-    if receipt['record_start']!=START or receipt['record_end']!=end:raise ValueError('Series receipt calendar mismatch')
-    check_receipt(receipt,end)
+def metadata_binding(book, end, protocol, package, csv, commitments):
+    parts = ['s1-private-metadata-v1', book, end, protocol, package]
+    parts.extend(csv[name] for name in sorted(csv))
+    parts.extend(commitments)
+    return hashlib.sha256(('\n'.join(parts) + '\n').encode()).hexdigest()
 
+def check_digest_folder(root, folder, end, package):
+    name = folder.split('/')[1]
+    cap = int(name.split('-')[1])
+    base = root / folder
+    lines = (base / 'metadata.sha256').read_bytes().decode('ascii').splitlines(keepends=True)
+    labels = ('source_anchor.json', 'publication.json', 'private_daily.csv', 'binding')
+    if len(lines) != len(labels):
+        raise ValueError('Incomplete private evidence commitments')
+    values = [line[:64] for line in lines]
+    for line, label, value in zip(lines, labels, values):
+        if (len(value) != 64 or any(c not in '0123456789abcdef' for c in value)
+                or line != value + '  ' + label + '\n'):
+            raise ValueError('Invalid private metadata commitment')
+    hashes = {n: digest((base / n).read_bytes()) for n in NAMES if n.endswith('.csv')}
+    if values[-1] != metadata_binding(name, end, RULE_PROTOCOL, package, hashes, values[:3]):
+        raise ValueError('Series metadata binding mismatch')
+    data = {n: read_rows((base / n).read_bytes()) for n in hashes}
+    check_public_daily(data['daily.csv'], end, cap)
+    expected = evidence_tables(data['daily.csv'])
+    if any(data[n] != expected[n] for n in ['weekly.csv', 'monthly.csv', 'summary.csv']):
+        raise ValueError('Series aggregate arithmetic mismatch')
 
 def verify_record(root):
     root=Path(root);identity=json.loads((root/'proof/private_anchor.json').read_bytes());projection=identity['paper_projection']
@@ -303,8 +315,7 @@ def verify_record(root):
         actual={p.relative_to(root).as_posix() for p in (root/directory).rglob('*') if p.is_file()}
         if actual!={p for p in required if p.startswith(directory+'/')}:raise ValueError('Extra/missing public files: '+directory)
     for b in PUBLIC_SERIES:
-        check_folder(root,'data/'+b,end)
-        if json.loads((root/'data'/b/'source_anchor.json').read_bytes())['source_package_sha256']!=parent['source_package_sha256']:raise ValueError('Book/source parent binding differs')
+        check_digest_folder(root,'data/'+b,end,parent['source_package_sha256'])
     check_historical_storm_risk(root)
     return identity
 
