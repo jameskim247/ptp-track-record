@@ -13,7 +13,7 @@
       "summary.csv": "101c99b582399a63a0c10e066983b5b838846fa685f6968a2a9e462dc43309f5",
       "weekly.csv": "12a63df74868f99cb30d01f5726111311c19b3a24dc026e3c127040ff663fe0a"
     },
-    "source_package_sha256": "fb5368b2af730aa86295ffe2bed1ef6e7f0449920e17a64f9e30df0e3e8d243e"
+    "source_package_sha256": "fd48da17c70ad2c61f0a1340383ce3477e96ba9fbc8d57b80cbcd43f7f2c55a6"
   },
   "paper_projection": {
     "archive": {
@@ -67,7 +67,7 @@
   },
   "record_end": "2026-12-11",
   "record_start": "2024-01-01",
-  "records_sha256": "982c43f1ca6cf2a176e05e2e7f708f54d2765fb1c0dae982ab6aa7fc2d347bfd",
+  "records_sha256": "04e76a9c36f00202fc93875196c29501cd3cd9433a86c959eeb28c3c8ade5380",
   "registry_sha256": "01117f407098fb2ca2f0310eb97c5e523d6dbca49ba8216567cf13484ff26e23",
   "schema": "ptp-neutral-registry-anchor-v2",
   "series_ids": [
