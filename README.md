@@ -14,8 +14,8 @@ January 1, 2024–December 13, 2026 · 1,078 calendar days
 
 | Portfolio | Modeled P&L | Maximum modeled drawdown |
 | --- | ---: | ---: |
-| **50-path limit** | **$5,457,031** | **$177,139** |
-| 100-path limit | $6,730,942 | $221,863 |
+| **50-path limit** | **$5,456,952** | **$177,139** |
+| 100-path limit | $6,730,905 | $221,863 |
 
 ### Annual results at the November 30, 2026 snapshot
 
