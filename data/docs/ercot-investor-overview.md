@@ -1,13 +1,13 @@
 # CurrentIQ | ERCOT Point-to-Point Trading
 
-Jan 1, 2024 to Dec 13, 2026 · 1,078 daily observations  
+Jan 1, 2024 to Dec 14, 2026 · 1,079 daily observations  
 Simulated P&L in USD before transaction costs.
 
 [Investor brief (PDF)](currentiq-ercot-investor-brief.pdf) · [Repository](../../README.md)
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$5,456,952** | **4.748** | **-$177,139** | **-$171,180** |
+| **$5,456,952** | **4.745** | **-$177,139** | **-$171,180** |
 
 ![Cumulative P&L and drawdown](assets/performance.svg)
 
