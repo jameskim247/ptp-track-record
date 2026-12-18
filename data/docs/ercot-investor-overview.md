@@ -1,6 +1,7 @@
 # CurrentIQ | ERCOT Point-to-Point Trading
 
-Jan 1, 2023 to Dec 17, 2026 · 1,447 daily observations  
+Jan 1, 2023 to Dec 17, 2026 · 1,447 daily observations
+
 Simulated P&L in USD.
 
 [Investor brief (PDF)](currentiq-ercot-investor-brief.pdf) · [Repository](../../README.md)
@@ -27,10 +28,6 @@ Capital includes operating cash and a risk reserve. ROC includes 4% annual inter
 Estimates may be revised.
 
 Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
-
-## Risk
-
-Market prices and trading costs can change results. Losses can exceed the drawdown shown.
 
 Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
 
