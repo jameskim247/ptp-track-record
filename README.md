@@ -1,35 +1,22 @@
-# CurrentIQ | ERCOT Point-to-Point Trading
+# CurrentIQ | ERCOT PTP
 
-Jan 1, 2023 to Dec 17, 2026 · 1,447 daily observations  
-Simulated P&L in USD before transaction costs.
+Modeled performance through 2026-12-17 · USD
 
-[Investor brief (PDF)](data/docs/currentiq-ercot-investor-brief.pdf) · [Investor overview](data/docs/ercot-investor-overview.md)
+| Period | Days | Trading P&L | Sharpe | Required capital | ROC |
+|---|---:|---:|---:|---:|---:|
+| 2023 | 365 | $2,674,159.95 | 2.618 | $3,880,780.82 | 73.17% |
+| 2024 | 366 | $1,685,615.47 | 4.689 | $935,779.95 | 185.69% |
+| 2025 | 365 | $2,070,824.49 | 5.723 | $860,876.24 | 246.21% |
+| 2026 YTD | 351 | $1,718,417.59 | 4.032 | $894,854.68 | 197.68% |
 
-| Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
-|---:|---:|---:|---:|
-| **$8,112,600** | **3.336** | **-$429,518** | **-$287,906** |
+Provisional net results included for 2023, 2025, 2026.
 
-![Cumulative P&L and drawdown](data/docs/assets/performance.svg)
+![Cumulative modeled trading P&L](data/docs/assets/performance.svg)
 
-## Annual results
+Provisional dates include estimated settlement prices. Forward paper 2026-11-20 to 2026-11-30, 2026-12-11 to 2026-12-17. Other results are retrospective.
 
-| Year | P&L | Maximum drawdown | Worst day |
-|---|---:|---:|---:|
-| 2023 | $2,674,230 | -$429,518 | -$287,906 |
-| 2024 | $1,651,556 | -$177,139 | -$171,180 |
-| 2025 | $2,070,800 | -$131,343 | -$118,389 |
-| 2026 | $1,716,014 | -$139,913 | -$102,022 |
+Estimated capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash. Trading P&L excludes interest.
 
-## Coverage
+Hypothetical results. Capital and ROC use neutral forward credit factors.
 
-Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
-
-## Risk
-
-Market prices, liquidity and execution costs can change results. Losses can exceed the drawdown shown.
-
-Partial totals use reported days only. Blanks are pending. Estimates may be revised. Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
-
-## Data
-
-[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv)
+[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv) · [Capital and ROC](data/core/capital.csv) · [Report](data/docs/currentiq-ercot-investor-brief.pdf)
