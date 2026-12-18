@@ -23,12 +23,6 @@ Simulated P&L in USD.
 
 Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash. Credit factors are set to 1.
 
-## Coverage
-
-Estimates may be revised.
-
-Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
-
 Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
 
 ## Data
