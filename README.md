@@ -24,7 +24,7 @@ Capital includes operating cash and a risk reserve. ROC includes 4% annual inter
 
 ## Coverage
 
-Paper dates cover Nov 20-30 and Dec 11-17, 2026. Other dates are simulated. Five days use provisional prices.
+Estimates may be revised.
 
 Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
 
