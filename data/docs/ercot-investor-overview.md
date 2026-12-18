@@ -1,22 +1,39 @@
-# CurrentIQ | ERCOT PTP
+# CurrentIQ | ERCOT Point-to-Point Trading
 
-Modeled performance through 2026-12-17 · USD
+Jan 1, 2023 to Dec 17, 2026 · 1,447 daily observations  
+Simulated P&L in USD.
 
-| Period | Days | Trading P&L | Sharpe | Required capital | ROC |
-|---|---:|---:|---:|---:|---:|
-| 2023 | 365 | $2,674,159.95 | 2.618 | $3,880,780.82 | 73.17% |
-| 2024 | 366 | $1,685,615.47 | 4.689 | $935,779.95 | 185.69% |
-| 2025 | 365 | $2,070,824.49 | 5.723 | $860,876.24 | 246.21% |
-| 2026 YTD | 351 | $1,718,417.59 | 4.032 | $894,854.68 | 197.68% |
+[Investor brief (PDF)](currentiq-ercot-investor-brief.pdf) · [Repository](../../README.md)
 
-Provisional net results included for 2023, 2025, 2026.
+| Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
+|---:|---:|---:|---:|
+| **$8,149,017** | **3.353** | **-$429,490** | **-$287,906** |
 
-![Cumulative modeled trading P&L](assets/performance.svg)
+![Cumulative P&L and drawdown](assets/performance.svg)
 
-Provisional dates include estimated settlement prices. Forward paper 2026-11-20 to 2026-11-30, 2026-12-11 to 2026-12-17. Other results are retrospective.
+## Annual results
 
-Estimated capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash. Trading P&L excludes interest.
+| Year | P&L | Sharpe | Max drawdown | Worst day | Required capital | ROC |
+|---|---:|---:|---:|---:|---:|---:|
+| 2023 | $2,674,159.95 | 2.618 | -$429,490 | -$287,906 | $3,880,780.82 | 73.17% |
+| 2024 | $1,685,615.47 | 4.689 | -$177,139 | -$171,180 | $935,779.95 | 185.69% |
+| 2025 | $2,070,824.49 | 5.723 | -$131,343 | -$118,389 | $860,876.24 | 246.21% |
+| 2026 YTD | $1,718,417.59 | 4.032 | -$139,913 | -$102,022 | $894,854.68 | 197.68% |
 
-Hypothetical results. Capital and ROC use neutral forward credit factors.
+Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash. Credit factors are set to 1.
 
-[Daily](../core/daily.csv) · [Weekly](../core/weekly.csv) · [Monthly](../core/monthly.csv) · [Annual](../core/summary.csv) · [Capital and ROC](../core/capital.csv) · [Report](currentiq-ercot-investor-brief.pdf)
+## Coverage
+
+Paper dates cover Nov 20-30 and Dec 11-17, 2026. Other dates are simulated. Five days use provisional prices.
+
+Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
+
+## Risk
+
+Market prices and trading costs can change results. Losses can exceed the drawdown shown.
+
+Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
+
+## Data
+
+[Daily](../core/daily.csv) · [Weekly](../core/weekly.csv) · [Monthly](../core/monthly.csv) · [Annual](../core/summary.csv) · [Capital and ROC](../core/capital.csv) · [Performance](../core/performance.csv)
