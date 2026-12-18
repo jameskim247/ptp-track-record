@@ -4,7 +4,7 @@ Jan 1, 2023 to Dec 17, 2026 · 1,447 daily observations
 
 Simulated P&L in USD.
 
-[Investor brief (PDF)](data/docs/currentiq-ercot-investor-brief.pdf) · [Investor overview](data/docs/ercot-investor-overview.md)
+[Investor brief (PDF)](data/docs/currentiq-ercot-investor-brief.pdf) · [Investor overview](data/docs/ercot-investor-overview.md) · [August 2023 funding peak](data/docs/ercot-august-2023-funding.md)
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
