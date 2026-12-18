@@ -52,7 +52,7 @@ def groups(daily,name):
     for _,g in groupby(daily,key):yield list(g)
 def window(a,g):
     require((a.get('period_start',a.get('start_date')),a.get('period_end',a.get('end_date')),int(a['calendar_days']))==(g[0]['date'],g[-1]['date'],len(g)),'period coverage')
-    return [num(r['pnl']) for r in g if r['pnl']],sum(r['status']=='provisional' for r in g)
+    return [num(r['pnl']) for r in g if r['pnl']],sum(r['status']=='estimated' for r in g)
 def rollups(daily,spp):
     for name in ['weekly','monthly','summary']:
         for a,g in zip(rows(name),groups(daily,name),strict=True):
@@ -62,16 +62,16 @@ def rollups(daily,spp):
                 continue
             require(int(a['reported_days'])==len(v),'priced dates')
             if v:
-                state=('provisional' if n else 'reported') if len(v)==len(g) else ('partial_provisional' if n else 'partial')
+                state=('estimated' if n else 'reported') if len(v)==len(g) else ('partial_estimated' if n else 'partial')
                 require(a['status']==state and (num(a['pnl']),num(a['worst_day']),num(a['max_drawdown']))==(sum(v),min(v),drawdown(v)),'aggregate '+name)
             else:require({a['status']}=={r['status'] for r in g} and not any(a[k] for k in ('pnl','worst_day','max_drawdown')),'empty period')
 def accounts(detail,annual):
     for a,g in zip(annual,groups(detail,'summary'),strict=True):
         v,n=window(a,g)
         y=int(a['year'])
-        require(a['year']==g[0]['date'][:4] and a['currency']=='USD' and (int(a['days']),int(a['provisional_days']))==(len(v),n),'annual coverage')
+        require(a['year']==g[0]['date'][:4] and a['currency']=='USD' and (int(a['days']),int(a['estimated_days']))==(len(v),n),'annual coverage')
         if not v:
-            require(a['status']=='unavailable' and not any(a[k] for k in ('pnl','roc','sharpe','max_drawdown','required_capital','as_of')),'unpriced account')
+            require(not any(a[k] for k in ('pnl','roc','sharpe','max_drawdown','required_capital','as_of')),'unpriced account')
             continue
         priced=[r for r in g if r['pnl']]
         require(a['as_of']==priced[-1]['date'],'annual basis')
@@ -118,7 +118,7 @@ def reconcile():
         if not a['pnl']:
             require(not any(b[k] for k in ('cumulative_pnl','drawdown','rolling_sharpe_30')) and ((ds>end and a['status'] in ('pending','awaiting_final','awaiting_rates')) or (product=='CAISO' and ds[:4]=='2023' and a['status']=='recovery_pending')),'gap '+ds)
             continue
-        require(a['status'] in ('provisional','settled' if spp else 'reported'),'daily status')
+        require(a['status'] in ('estimated','settled' if spp else 'reported'),'daily status')
         if spp and ds=='2026-12-06':total=high=D(0)
         x=num(a['pnl'])
         if product=='CAISO' and ds=='2026-07-29':require(x==0,'suspended auction')
@@ -134,9 +134,8 @@ def reconcile():
     return annual
 def validate():
     annual=reconcile()
-    for a in annual:
-        if int(a['days']):
-            require(a['status']==('provisional' if int(a['provisional_days']) else 'reported'),'unverified period')
+    require(set(annual[0])==set('year product period_start period_end as_of currency pnl sharpe max_drawdown days calendar_days required_capital roc estimated_days edition'.split()),'capital schema')
+    require(set(rows('performance')[0])==set('date status pnl cumulative_pnl drawdown rolling_sharpe_30'.split()),'performance schema')
     for p in [root/'README.md',*list((root/'data/docs').rglob('*.md')),*list((root/'data/docs').rglob('*.svg'))]:
         require(not re.search('private review|unverified|funding inputs require verification',p.read_text(encoding='utf8'),re.I),'private document')
     if '--require-current' in sys.argv:
