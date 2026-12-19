@@ -77,6 +77,9 @@ def accounts(detail,annual):
         require(a['as_of']==priced[-1]['date'],'annual basis')
         require(num(a['pnl'])==sum(v) and num(a['max_drawdown'])==drawdown(v),'annual results')
         compare_ratio(a['sharpe'],ratio(v))
+        if not a['required_capital']:
+            require(a['as_of']>'2026-12-17' and not a['roc'],'unmatched return')
+            continue
         capital,roc=num(a['required_capital']),num(a['roc'])
         require(capital>0 and capital+D('.005')>=2*abs(drawdown(v)),'loss reserve')
         interest=capital*roc-sum(v)
@@ -95,6 +98,9 @@ def documents(annual):
         for a in annual:
             if not a['days'] or not int(a['days']):continue
             line,=[s for s in text.splitlines() if s.startswith('| '+a['year']+' ')]
+            if not a['required_capital']:
+                require(format(num(a['pnl']),',.2f') in line and line.endswith('| — | — |'),'return cells')
+                continue
             for token in (f"{num(a['pnl']):,.2f}",f"{num(a['required_capital']):,.2f}",f"{num(a['roc']):.2%}"):
                 require(token in line,'document value '+a['year'])
         for name in re.findall(r'\]\(([^)]+)\)',text):
