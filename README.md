@@ -1,6 +1,6 @@
 # CurrentIQ | ERCOT Point-to-Point Trading
 
-Jan 1, 2023 to Dec 23, 2026 · 1,453 daily observations
+Jan 1, 2023 to Dec 24, 2026 · 1,454 daily observations
 
 Simulated P&L in USD.
 
@@ -8,7 +8,7 @@ Simulated P&L in USD.
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$8,088,784** | **3.316** | **-$429,490** | **-$287,906** |
+| **$8,088,949** | **3.315** | **-$429,490** | **-$287,906** |
 
 ![Cumulative P&L and drawdown](data/docs/assets/performance.svg)
 
@@ -19,7 +19,7 @@ Simulated P&L in USD.
 | 2023 | $2,674,159.95 | 2.618 | -$429,490 | -$287,906 | $3,880,780.82 | 73.17% |
 | 2024 | $1,685,615.47 | 4.689 | -$177,139 | -$171,180 | $935,779.95 | 185.69% |
 | 2025 | $2,070,824.49 | 5.723 | -$131,343 | -$118,389 | $860,876.24 | 246.21% |
-| 2026 YTD | $1,658,184.40 | 3.812 | -$139,913 | -$102,022 | $894,854.68 | 191.12% |
+| 2026 YTD | $1,658,348.95 | 3.807 | -$139,913 | -$102,022 | $894,854.68 | 191.16% |
 
 Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash. Credit factors are set to 1.
 
