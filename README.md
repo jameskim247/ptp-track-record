@@ -1,30 +1,52 @@
-# CurrentIQ | ERCOT Point-to-Point Trading
+# CurrentIQ · ERCOT Point-to-Point Trading
 
-Jan 1, 2023 to Dec 25, 2026 · 1,455 daily observations
+These strategies trade changes in the price spread between two Texas locations from day-ahead to real time.
 
-Simulated P&L in USD.
+**Simulated results · January 1, 2023 – December 18, 2026 · 1,448 days**  
+After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
-[Investor brief (PDF)](data/docs/currentiq-ercot-investor-brief.pdf) · [Investor overview](data/docs/ercot-investor-overview.md) · [August 2023 funding peak](data/docs/ercot-august-2023-funding.md)
+[One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
 
-| Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
-|---:|---:|---:|---:|
-| **$8,094,238** | **3.316** | **-$429,490** | **-$287,906** |
+## Results
 
-![Cumulative P&L and drawdown](data/docs/assets/performance.svg)
+| Choice | P&L / year | Sharpe | ROC | Max drawdown | Worst day | Positive months |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **[Long + Short](data/portfolios/long-short/daily.csv)** | $2.35M | 4.68 | 87.2% | -6.5% | -$148K | 42 / 48 |
+| **[Balanced + Long](data/portfolios/balanced-long/daily.csv)** | $2.31M | 4.28 | 78.5% | -9.3% | -$184K | 42 / 48 |
+| [Balanced](data/strategies/balanced/daily.csv) | $1.44M | 4.15 | 58.7% | -9.2% | -$142K | 42 / 48 |
+| [Short](data/strategies/short/daily.csv) | $1.35M | 3.62 | 59.8% | -8.3% | -$152K | 43 / 48 |
+| [Long](data/strategies/long/daily.csv) | $1.08M | 2.87 | 61.3% | -16.7% | -$108K | 35 / 48 |
 
-## Annual results
+P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows lead the full-period ranking.
 
-| Year | P&L | Sharpe | Max drawdown | Worst day | Required capital | ROC |
-|---|---:|---:|---:|---:|---:|---:|
-| 2023 | $2,674,159.95 | 2.618 | -$429,490 | -$287,906 | $3,880,780.82 | 73.17% |
-| 2024 | $1,685,615.47 | 4.689 | -$177,139 | -$171,180 | $935,779.95 | 185.69% |
-| 2025 | $2,070,824.49 | 5.723 | -$131,343 | -$118,389 | $860,876.24 | 246.21% |
-| 2026 YTD | $1,663,638.12 | 3.814 | -$139,913 | -$102,022 | $894,854.68 | 191.78% |
+**Included in the record** · December 1–18 · Long + Short -$149,312.
 
-Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash. Credit factors are set to 1.
+![Cumulative simulated trading P&L and drawdown for Long + Short and Balanced + Long](assets/performance.png)
 
-Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
+## Trading P&L by year
 
-## Data
+| Choice | 2023 | 2024 | 2025 | 2026 to Dec 18 | Total |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Long + Short | $2,724,875 | $1,930,453 | $2,664,757 | $2,019,272 | $9,339,357 |
+| Balanced + Long | $2,688,540 | $1,767,566 | $2,746,407 | $1,980,883 | $9,183,397 |
+| Balanced | $1,462,193 | $1,282,987 | $1,758,279 | $1,199,002 | $5,702,462 |
+| Short | $1,363,424 | $1,317,631 | $1,542,206 | $1,122,380 | $5,345,641 |
+| Long | $1,408,243 | $654,656 | $1,194,722 | $1,007,947 | $4,265,568 |
 
-[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv) · [Capital and ROC](data/core/capital.csv) · [Performance](data/core/performance.csv)
+Dollar results cover only the dates shown. Individual years are not annualized. Impact is estimated from October 2026 for portfolios and from October 26 for individual strategies. The training period behind part of the path selection is unconfirmed.
+
+## Daily P&L correlation
+
+| Strategy | Balanced | Long | Short |
+| :--- | ---: | ---: | ---: |
+| Balanced | — | +0.18 | +0.89 |
+| Long | +0.18 | — | -0.04 |
+| Short | +0.89 | -0.04 | — |
+
+The portfolios model all component orders in the same auction. They are alternatives to the individual strategies and overlap with them. Low average correlation can coexist with large losses on the same day.
+
+## Hosting a strategy or portfolio
+
+[Contact James Kim, PhD](mailto:info@currentiq.app) to evaluate a complete strategy or portfolio at your desk’s proposed size. A smaller pilot requires its own execution and funding review.
+
+Historical simulations do not establish achievable fills or future returns. [CurrentIQ](https://currentiq.app/)
