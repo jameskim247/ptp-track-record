@@ -30,7 +30,7 @@ For the reference size, operating funding is the greater of a $1M planning floor
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 
-A hosted pilot requires a separate replay with the desk’s budget, trade increments, fees and credit terms. In the smaller Long + Short replay, no whole bid survived the $250K test. The $1M scenario warrants further diligence. This sizing result is specific to the tested orders. Any arrangement to share losses requires separate written terms.
+A hosted pilot requires a separate replay with the desk’s budget, trade increments, fees and credit terms. The [starting-size Long + Short record](data/starting/daily.csv) assumes an existing ERCOT desk with available credit. Each day, the model accounts for outstanding obligations and sizes new bids within the remaining limit. It excludes bids below 1 MW. Annualized trading ROC uses fixed account capital, which includes a cash reserve. A new market participant would need a separate funding assessment. Any arrangement to share losses requires separate written terms.
 
 ## Selection and risk
 
