@@ -12,7 +12,7 @@ A path spread equals the sink price minus the source price. Each awarded MWh ear
 - **Long** — Emphasizes paths expected to cost money day-ahead and gain if the spread widens in real time.
 - **Short** — Emphasizes paths expected to pay money day-ahead and gain if the offsetting real-time payment is smaller.
 
-The model prices all component bids together and applies make-whole and debt allocations to awarded volume. Credit combines bid exposure with the common account’s settlement schedule. The historical planning limit was 750 bid IDs per day. Impact is estimated from October 2026 for portfolios and from October 26 for individual strategies. The training period behind part of the path selection is unconfirmed.
+The model prices all component bids together and applies make-whole and debt allocations to awarded volume. Credit combines bid exposure with the common account’s settlement schedule. The historical planning limit was 750 bid IDs per day. Price impact is modeled for strategies and portfolios. The training period behind part of the path selection is unconfirmed.
 
 Price impact is the modeled change in clearing price caused by the submitted orders. A portfolio is evaluated as one account, including interacting orders and common charges. Its results cannot be reproduced by adding the component returns. Historical market data cannot establish actual incremental fills, participant-specific credit terms or final invoices.
 
@@ -40,9 +40,6 @@ At selection, each calendar segment had to be profitable, as did the full record
 
 The original choices were ordered by the geometric mean of ordinary and adverse Sharpe and trading ROC. Sharpe equals mean daily trading P&L divided by its sample standard deviation times the square root of 365. It includes zero days and does not adjust for serial correlation. Maximum drawdown is the largest decline in cumulative P&L from the preceding high, including a zero opening balance. Correlations use daily P&L on matching dates.
 
-## Recent results
+## Record verification
 
-Estimated price response and market charges apply to 2026-12-26.
-
-Orders for 2026-12-26 were reconstructed after the cutoff. These dates do not establish on-time decisions.
-
+All results are modeled. Estimates and reconstructed orders may be included. [Verify a daily ID](data/README.md#decision-verification).

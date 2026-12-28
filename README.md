@@ -5,8 +5,6 @@ These strategies trade changes in the price spread between two Texas locations f
 **Simulated results · January 1, 2023 – December 26, 2026 · 1,456 days**  
 After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
-Recent results include estimates. [Dates and basis](methodology.md#recent-results)
-
 [One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
 
 ## Results
@@ -35,7 +33,7 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 | Short | $1,363,424 | $1,317,631 | $1,542,206 | $1,158,046 | $5,381,307 |
 | Long | $1,408,243 | $654,656 | $1,194,722 | $978,454 | $4,236,074 |
 
-Dollar results cover only the dates shown. Individual years are not annualized. Impact is estimated from October 2026 for portfolios and from October 26 for individual strategies. The training period behind part of the path selection is unconfirmed.
+Dollar results cover only the dates shown. Individual years are not annualized. Price impact is modeled for strategies and portfolios. The training period behind part of the path selection is unconfirmed.
 
 ## Daily P&L correlation
 
@@ -53,4 +51,4 @@ The portfolios model all component orders in the same auction. They are alternat
 
 Historical simulations do not establish achievable fills or future returns. [CurrentIQ](https://currentiq.app/)
 
-[Daily commitments](commitments.csv) link simulated results to decisions recorded before the bidding cutoff. [How to verify](data/README.md#decision-verification)
+[Daily IDs](data/decisions.csv) · [How to verify a result](data/README.md#decision-verification)

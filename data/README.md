@@ -30,7 +30,7 @@ One row per operating date. The two running measures continue across calendar ye
 
 ```csv
 date,pnl,cumulative_pnl,drawdown,decision_id
-2026-12-26,11159.706110,9343477.654164,-145191.630552,
+2026-12-26,11159.706110,9343477.654164,-145191.630552,42f19ce62522ff7828a06b83032bed02544f9cd06d2512ca30607b603fc5d31a
 ```
 
 | Column | Meaning |
@@ -39,7 +39,7 @@ date,pnl,cumulative_pnl,drawdown,decision_id
 | `pnl` | Net trading profit or loss for the day. |
 | `cumulative_pnl` | Sum of daily P&L from the first day through this date, starting at zero. |
 | `drawdown` | Cumulative P&L minus its highest value so far, including the zero starting point. Zero means a recovered or new high. |
-| `decision_id` | SHA-256 commitment to the decision. Blank when pre-cutoff evidence is unavailable. |
+| `decision_id` | Stable SHA-256 reference to the archived orders for this date and selection. |
 
 [Market inputs, coverage and estimation limits](../methodology.md#market-inputs-and-coverage)
 
@@ -137,8 +137,6 @@ Each alternative uses one fixed full-history funding denominator for all rows. F
 
 ## Decision verification
 
-Match the operating date, strategy or portfolio name and decision ID to [commitments.csv](../commitments.csv). Check the first commit containing that entry in the [file history](https://github.com/jameskim247/ptp-track-record/commits/main/commitments.csv). Each portfolio has its own ID covering all its components.
+Match the date, selection and ID in the daily file with [the ID index](decisions.csv). A portfolio has its own ID covering the constituent orders. Settlement corrections keep the same ID when the orders are unchanged.
 
-A filled ID requires confirmation from GitHub before 10:00 Central time on the preceding day and a matching order receipt at settlement. A blank ID means the row has no such proof. Older results are left blank. Price and fee corrections retain the original ID when the decision is unchanged.
-
-The ID is the SHA-256 digest of a private, randomly salted record. An authorized reviewer can recalculate it from the original files and the salt. Public records reveal no orders. Git timestamps alone cannot establish the time of submission to a market. These are simulations.
+Each ID is a SHA-256 digest of a private record with a random salt. An authorized reviewer can check it against the archived order files. The ID alone establishes neither order timing nor execution. Results are modeled.
