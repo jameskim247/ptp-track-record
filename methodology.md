@@ -2,7 +2,7 @@
 
 [Results](README.md) · [Investor brief](investor-brief.pdf) · [CSV definitions](data/README.md)
 
-**Simulation · January 1, 2023 – December 28, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
+**Simulation · January 1, 2023 – December 29, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
 
 ## Market inputs and coverage
 
@@ -22,11 +22,11 @@ For the reference size, operating funding is the greater of a $1M planning floor
 
 | Choice | Operating | Reserve | Funding | Adverse P&L / year | Adverse Sharpe | Adverse ROC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Long + Short | $2,350,381 | $367,028 | $2,717,409 | $1,012,830 | 2.45 | 33.08% |
-| Balanced + Long | $2,400,893 | $547,314 | $2,948,207 | $876,967 | 1.97 | 23.16% |
-| Balanced | $1,997,987 | $451,265 | $2,449,251 | $641,614 | 2.13 | 20.82% |
-| Short | $1,877,446 | $374,923 | $2,252,369 | $489,862 | 1.49 | 17.81% |
-| Long | $1,169,022 | $585,720 | $1,754,742 | $341,041 | 1.10 | 17.93% |
+| Long + Short | $2,350,381 | $367,028 | $2,717,409 | $1,014,466 | 2.45 | 33.13% |
+| Balanced + Long | $2,400,893 | $547,314 | $2,948,207 | $878,484 | 1.97 | 23.20% |
+| Balanced | $1,997,987 | $451,265 | $2,449,251 | $642,562 | 2.13 | 20.85% |
+| Short | $1,877,446 | $374,923 | $2,252,369 | $491,088 | 1.50 | 17.86% |
+| Long | $1,169,022 | $585,720 | $1,754,742 | $341,652 | 1.11 | 17.96% |
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 
